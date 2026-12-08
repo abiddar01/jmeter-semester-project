@@ -21,7 +21,10 @@ jobs:
 
       - name: Download Apache JMeter
         run: |
-          wget -q https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          curl -fL --retry 3 \
+            https://downloads.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz \
+            -o apache-jmeter-5.6.3.tgz
+
           tar -xzf apache-jmeter-5.6.3.tgz
           mv apache-jmeter-5.6.3 jmeter
 
